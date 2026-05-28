@@ -1,0 +1,652 @@
+/* ══════════════════════════════════════════
+   ESTILOS — LA HIENA MÁS HERMOSA
+   ══════════════════════════════════════════
+   FONDO: Para cambiar el fondo, busca la línea
+   background-image en body y pon tu imagen.
+   Ejemplo: background-image: url('fondo.jpeg');
+   ══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sixtyfour+Convergence&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inclusive+Sans&display=swap');
+
+/* ── VARIABLES DE COLOR ── */
+:root {
+  --rosa:       #f4a7b9;
+  --rosa-dark:  #d4607a;
+  --crema:      #FFFBE6;
+  --crema-dark: #f5e8c0;
+  --cafe:       #5c3a2e;
+  --naranja:    #fd5e4b;
+  --naranja-hover: #ff4f3b;
+  --negro:      #1a0f0f;
+  --borde:      2px solid var(--cafe);
+  --sombra:     4px 4px 0px var(--cafe);
+}
+
+/* ── RESET BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inclusive Sans', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--negro);
+  /* ════════════════════════════════════
+     FONDO DEL SITIO
+     Para poner tu propia imagen de fondo:
+     background-image: url('fondo.jpeg');
+     background-size: cover;
+     background-attachment: fixed;
+     ════════════════════════════════════ */
+  background-color: #fde8f0;
+  background-image:
+    radial-gradient(circle at 20% 20%, #ffd6e7 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #ffe4b5 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+a { color: var(--rosa-dark); text-decoration: none; }
+a:hover { text-decoration: underline; color: var(--naranja); }
+
+/* ══════════════════════════════════════
+   MARQUEE (CINTILLO SUPERIOR)
+   ══════════════════════════════════════ */
+.header-marquee {
+  background: var(--cafe);
+  color: var(--crema);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 5px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.header-marquee span {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(100vw); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ══════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════ */
+.site-header {
+  background: var(--crema);
+  border-bottom: var(--borde);
+}
+
+.header-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Foto de perfil en el header (opcional) */
+.header-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: var(--borde);
+  object-fit: cover;
+}
+
+.logo-emoji {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.site-title {
+  font-family: 'Sixtyfour Convergence', monospace;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--cafe);
+  letter-spacing: 1px;
+}
+.title-sub {
+  font-size: 14px;
+  color: var(--rosa-dark);
+  font-family: 'Space Mono', monospace;
+  font-style: italic;
+}
+
+/* ── NAVEGACIÓN ── */
+.site-nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 6px 12px;
+  border: var(--borde);
+  background: var(--crema);
+  color: var(--cafe);
+  text-decoration: none;
+  transition: all 0.15s;
+  box-shadow: 2px 2px 0 var(--cafe);
+}
+.site-nav a:hover {
+  background: var(--rosa);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--cafe);
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════
+   LAYOUT: WRAPPER 3 COLUMNAS
+   ══════════════════════════════════════ */
+.site-wrapper {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ══════════════════════════════════════
+   WIDGETS (CAJAS DEL SIDEBAR)
+   ══════════════════════════════════════ */
+.widget {
+  background: var(--crema);
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  margin-bottom: 14px;
+  padding: 12px;
+}
+
+.widget-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cafe);
+  background: var(--crema-dark);
+  margin: -12px -12px 12px -12px;
+  padding: 6px 12px;
+  border-bottom: var(--borde);
+}
+
+/* ── FOTO DE PERFIL (PLACEHOLDER) ── */
+.avatar-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--rosa), var(--crema-dark));
+  border: var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--cafe);
+  text-align: center;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+/* Cuando pongas tu foto real, usa esta clase: */
+.avatar-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--borde);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.profile-name {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cafe);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.profile-desc {
+  font-size: 12px;
+  color: var(--cafe);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.tag {
+  font-size: 10px;
+  background: var(--rosa);
+  border: 1px solid var(--rosa-dark);
+  color: var(--cafe);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+/* ── ESTADO ACTUAL ── */
+.status-text {
+  font-size: 11px;
+  color: var(--cafe);
+  margin-bottom: 5px;
+  padding-left: 4px;
+  border-left: 3px solid var(--rosa);
+  padding-left: 6px;
+}
+.status-text em {
+  color: var(--rosa-dark);
+}
+
+/* ── BOTONES DE LINKS ── */
+.link-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.link-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  padding: 5px 10px;
+  background: var(--crema);
+  border: var(--borde);
+  color: var(--cafe);
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--cafe);
+  text-align: center;
+  transition: all 0.1s;
+}
+.link-btn:hover {
+  background: var(--rosa);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--cafe);
+  text-decoration: none;
+}
+
+/* ── ACTUALIZACIONES ── */
+.updates-list {
+  list-style: none;
+  font-size: 11px;
+  color: var(--cafe);
+}
+.updates-list li {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--crema-dark);
+  line-height: 1.4;
+}
+.updates-list li:last-child { border-bottom: none; }
+.upd-date {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--rosa-dark);
+  margin-right: 4px;
+}
+
+/* ── FAVORITOS ── */
+.fav-category {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--rosa-dark);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 8px 0 4px;
+}
+.fav-img-placeholder {
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(135deg, var(--rosa), var(--crema-dark));
+  border: var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--cafe);
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 4px;
+}
+/* Cuando pongas tu imagen real: */
+.fav-img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border: var(--borde);
+  display: block;
+  margin-bottom: 4px;
+}
+.fav-name {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--cafe);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* ── CONTACTO ── */
+.contact-text { font-size: 12px; color: var(--cafe); margin-bottom: 8px; }
+.contact-btn {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  text-align: center;
+  padding: 7px;
+  background: var(--naranja);
+  color: white;
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  text-decoration: none;
+  transition: all 0.1s;
+}
+.contact-btn:hover {
+  background: var(--naranja-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--cafe);
+  text-decoration: none;
+  color: white;
+}
+
+/* ── CONTADOR ── */
+.visitor-widget { text-align: center; }
+.visitor-count {
+  font-family: 'Space Mono', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--rosa-dark);
+  letter-spacing: 4px;
+  margin: 8px 0 2px;
+}
+.visitor-sub { font-size: 11px; color: var(--cafe); }
+
+/* ══════════════════════════════════════
+   CONTENIDO PRINCIPAL
+   ══════════════════════════════════════ */
+.main-content { min-width: 0; }
+
+/* ── CAJA DE BIENVENIDA ── */
+.welcome-box {
+  background: var(--crema);
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+/* Imagen de bienvenida / banner */
+.welcome-img-placeholder {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, var(--rosa), #ffe4b5, var(--rosa));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--cafe);
+  font-style: italic;
+  border-bottom: var(--borde);
+}
+/* Cuando pongas tu banner real: */
+.welcome-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-bottom: var(--borde);
+}
+
+.welcome-text {
+  padding: 16px 20px;
+}
+.welcome-text h2 {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  color: var(--cafe);
+  margin-bottom: 10px;
+}
+.welcome-text p {
+  font-size: 13px;
+  color: var(--cafe);
+  margin-bottom: 8px;
+}
+
+.boton-sorpresa {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: var(--naranja);
+  color: white;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  text-decoration: none;
+  transition: all 0.1s;
+}
+.boton-sorpresa:hover {
+  background: var(--naranja-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--cafe);
+  text-decoration: none;
+  color: white;
+}
+
+/* ── TÍTULOS DE SECCIÓN ── */
+.section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cafe);
+  background: var(--crema-dark);
+  border: var(--borde);
+  padding: 7px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--sombra);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.section-sub {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--rosa-dark);
+  margin-top: -10px;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+/* ── ENTRADAS DE BLOG ── */
+.blog-entry {
+  background: var(--crema);
+  border: var(--borde);
+  box-shadow: var(--sombra);
+  margin-bottom: 18px;
+  padding: 14px;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.blog-entry:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--cafe);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.entry-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--rosa-dark);
+  font-weight: 700;
+}
+.entry-tag {
+  font-size: 10px;
+  background: var(--rosa);
+  padding: 2px 8px;
+  border: 1px solid var(--rosa-dark);
+  color: var(--cafe);
+  border-radius: 20px;
+}
+
+/* Imagen dentro de una entrada de blog */
+.entry-img-placeholder {
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(135deg, #ffd6e7, #ffe4b5);
+  border: var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--cafe);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+/* Cuando pongas tu imagen real: */
+.entry-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+  border: var(--borde);
+  margin-bottom: 10px;
+}
+
+.entry-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cafe);
+  margin-bottom: 7px;
+  line-height: 1.4;
+}
+.entry-preview {
+  font-size: 12px;
+  color: var(--cafe);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.entry-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--rosa-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+.entry-link:hover {
+  color: var(--naranja);
+  text-decoration: underline;
+}
+
+/* ── GALERÍA ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gallery-item {
+  border: var(--borde);
+  box-shadow: 3px 3px 0 var(--cafe);
+  overflow: hidden;
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+}
+.gallery-item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--cafe);
+}
+
+/* Foto de galería real: */
+.gallery-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Placeholder hasta que pongas tus fotos: */
+.placeholder-item {
+  height: 120px;
+  background: linear-gradient(135deg, #ffd6e7, #ffe4b5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--cafe);
+  gap: 4px;
+}
+
+.gallery-caption {
+  display: block;
+  font-size: 10px;
+  background: var(--crema);
+  padding: 3px 6px;
+  color: var(--cafe);
+  font-style: italic;
+  text-align: center;
+  border-top: 1px solid var(--cafe);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════ */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--cafe);
+  background: var(--crema);
+  border-top: var(--borde);
+  margin-top: 20px;
+}
+.footer-deco {
+  color: var(--rosa-dark);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 6px 0;
+}
+.footer-small {
+  font-style: italic;
+  color: var(--rosa-dark);
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE (PANTALLAS PEQUEÑAS)
+   ══════════════════════════════════════ */
+@media (max-width: 850px) {
+  .site-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .sidebar { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sidebar .widget { flex: 1 1 180px; margin-bottom: 0; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .header-main { flex-direction: column; text-align: center; }
+  .site-nav { justify-content: center; }
+  .gallery-grid { grid-template-columns: 1fr; }
+}
